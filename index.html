@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khahini B I | Data Analyst & AI Engineer</title>
+<meta name="description" content="Portfolio of Khahini B I — Data Analyst, AI Engineer Enthusiast, and Mechanical Engineering student building data-driven solutions.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root {
+  --bg:#faf8f6; --bg2:#f5f1ed; --bg3:#f0eae4; --white:#ffffff;
+  --pink:#e8195a; --pink2:#f04e7e; --pink3:#f88fab;
+  --pink-pale:#fde8ef; --pink-soft:#fcd0df;
+  --text:#1a1018; --text2:#3d2836; --muted:#9a8490; --border:#eedde5;
+  --shadow:0 2px 24px rgba(232,25,90,0.08); --shadow-lg:0 8px 48px rgba(232,25,90,0.14);
+  --font-mono:'DM Mono','Courier New',monospace;
+  --font-disp:'Fraunces',Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-mono);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur-dot{width:16px;height:16px;background:var(--pink);border-radius:50%;position:fixed;top:-50px;left:-50px;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 14px 4px rgba(232,25,90,.55),0 0 0 3px rgba(232,25,90,.18);opacity:0;transition:opacity .3s,transform .15s ease,background .2s,width .2s,height .2s;}
+#cur-ring{width:40px;height:40px;border:2px solid rgba(232,25,90,.45);border-radius:50%;position:fixed;top:-50px;left:-50px;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s,border-color .2s;}
+body.cursor-hover #cur-dot{transform:translate(-50%,-50%) scale(1.7);background:var(--pink2);box-shadow:0 0 22px 8px rgba(232,25,90,.5),0 0 0 4px rgba(232,25,90,.15);}
+body.cursor-hover #cur-ring{width:60px;height:60px;opacity:.35;border-color:var(--pink);}
+
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(232,25,90,.1) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0;opacity:.45;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:14px 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(250,248,246,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-disp);font-weight:900;font-size:1.12rem;color:var(--text);letter-spacing:-.02em;}
+.nav-logo span{color:var(--pink);}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+.nav-links a{font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--pink);}
+.nav-cta{padding:7px 16px;background:var(--pink)!important;color:#fff!important;border-radius:2px;box-shadow:0 2px 12px rgba(232,25,90,.25);}
+.nav-cta:hover{background:var(--pink2)!important;}
+
+/* SHARED */
+section{position:relative;z-index:1;padding:96px 6%;}
+.section-header{margin-bottom:50px;}
+.section-num{font-size:.57rem;letter-spacing:.25em;text-transform:uppercase;color:var(--pink);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.section-num::before{content:'';display:inline-block;width:20px;height:1.5px;background:var(--pink);}
+.section-title{font-family:var(--font-disp);font-size:clamp(1.8rem,4.5vw,2.9rem);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--text);}
+.section-title em{font-style:italic;color:var(--pink);font-weight:300;}
+
+/* BUTTONS */
+.btn-primary{padding:12px 26px;background:var(--pink);color:#fff;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:none;text-decoration:none;display:inline-block;border-radius:2px;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(232,25,90,.3);}
+.btn-primary:hover{background:var(--pink2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,25,90,.4);}
+.btn-outline{padding:12px 26px;background:transparent;color:var(--pink);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--pink-soft);text-decoration:none;display:inline-block;border-radius:2px;transition:all .2s;}
+.btn-outline:hover{border-color:var(--pink);background:var(--pink-pale);}
+.stack-tag{padding:4px 10px;background:var(--pink-pale);border:1px solid var(--pink-soft);font-size:.59rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);border-radius:2px;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 6% 80px;position:relative;z-index:1;max-width:950px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;background:var(--pink-pale);border:1px solid var(--pink-soft);border-radius:2px;font-size:.59rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin-bottom:20px;}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+.hero-welcome{font-size:.77rem;color:var(--muted);font-style:italic;margin-bottom:11px;}
+.hero-name{font-family:var(--font-disp);font-size:clamp(2.7rem,6vw,5rem);font-weight:900;line-height:.93;letter-spacing:-.03em;color:var(--text);margin-bottom:14px;}
+.hero-name em{font-style:italic;font-weight:300;color:var(--pink);display:block;}
+.hero-title-line{font-size:.8rem;letter-spacing:.05em;color:var(--text2);margin-bottom:22px;}
+.hero-title-line span{color:var(--pink);}
+.hero-intro{max-width:760px;margin-bottom:30px;}
+.hero-intro p{font-size:.77rem;line-height:2;color:var(--muted);margin-bottom:11px;}
+.hero-intro p strong{color:var(--text2);}
+.hero-intro ul{list-style:none;margin:7px 0 11px 4px;}
+.hero-intro ul li{font-size:.75rem;line-height:1.9;color:var(--muted);padding-left:20px;position:relative;}
+.hero-intro ul li::before{content:'→';position:absolute;left:0;color:var(--pink);font-size:.72rem;}
+.hero-btns{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:30px;}
+.hero-socials{display:flex;gap:20px;}
+.hero-socials a{font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.hero-socials a:hover{color:var(--pink);}
+
+/* ABOUT */
+#about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start;}
+.about-text p{font-size:.78rem;line-height:2;color:var(--muted);margin-bottom:15px;}
+.about-text p strong{color:var(--text2);}
+.about-interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.tag{padding:5px 13px;background:var(--pink-pale);border:1px solid var(--pink-soft);font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);border-radius:2px;transition:all .2s;}
+.tag:hover{background:var(--pink);color:#fff;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat-card{padding:22px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pink),transparent);}
+.stat-num{font-family:var(--font-disp);font-size:2.1rem;font-weight:900;color:var(--pink);line-height:1;margin-bottom:6px;}
+.stat-label{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+/* SKILLS */
+#skills{background:var(--bg2);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+.skill-group{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:26px;transition:box-shadow .3s,border-color .3s;position:relative;overflow:hidden;}
+.skill-group:hover{box-shadow:var(--shadow);border-color:var(--pink3);}
+.skill-group::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--pink3));}
+.skill-group-name{font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-bottom:18px;padding-bottom:9px;border-bottom:1px solid var(--border);}
+.skill-item{margin-bottom:13px;}
+.skill-top{display:flex;justify-content:space-between;margin-bottom:6px;}
+.skill-name{font-size:.71rem;color:var(--text2);}
+.skill-pct{font-size:.59rem;color:var(--pink);}
+.skill-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.skill-pill{padding:6px 12px;background:var(--pink-pale);border:1px solid var(--pink-soft);border-radius:2px;font-size:.65rem;color:var(--pink);transition:all .2s;}
+.skill-pill:hover{background:var(--pink);color:#fff;}
+
+/* PROJECTS */
+#projects{background:var(--bg);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:18px;}
+.project-card{background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column;}
+.project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--pink3);}
+.project-top{height:5px;background:linear-gradient(90deg,var(--pink),var(--pink3));}
+.project-header{padding:22px 22px 0;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:11px;}
+.project-icon{width:40px;height:40px;background:var(--pink-pale);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.project-link{font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:4px;}
+.project-link:hover{color:var(--pink);}
+.project-link::after{content:'↗';}
+.project-body{padding:0 22px 22px;flex:1;}
+.project-name{font-family:var(--font-disp);font-size:.98rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.project-desc{font-size:.71rem;line-height:1.85;color:var(--muted);margin-bottom:14px;}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;}
+
+/* EXPERIENCE */
+#experience{background:var(--white);}
+.exp-grid{display:grid;gap:18px;}
+.exp-card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:34px;display:grid;grid-template-columns:175px 1fr;gap:38px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.exp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--pink3));opacity:0;transition:opacity .3s;}
+.exp-card:hover::before{opacity:1;}
+.exp-company{font-family:var(--font-disp);font-size:.93rem;font-weight:700;color:var(--pink);margin-bottom:4px;}
+.exp-period{font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.exp-location{font-size:.64rem;color:var(--muted);}
+.exp-role{font-family:var(--font-disp);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:10px;}
+.exp-focus-label{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:7px;margin-top:10px;}
+.exp-points{list-style:none;}
+.exp-points li{font-size:.73rem;line-height:1.85;color:var(--muted);margin-bottom:7px;padding-left:15px;position:relative;}
+.exp-points li::before{content:'—';position:absolute;left:0;color:var(--pink);}
+.exp-stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+
+/* LEADERSHIP */
+#leadership{background:var(--bg2);}
+.leadership-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;}
+.lead-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:28px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;}
+.lead-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--pink3);}
+.lead-card::after{content:'';position:absolute;bottom:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--pink),transparent);opacity:0;transition:opacity .3s;}
+.lead-card:hover::after{opacity:1;}
+.lead-org{font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:6px;}
+.lead-role{font-family:var(--font-disp);font-size:.97rem;font-weight:700;color:var(--text);margin-bottom:5px;}
+.lead-period{font-size:.59rem;color:var(--muted);margin-bottom:13px;}
+.lead-points{list-style:none;}
+.lead-points li{font-size:.71rem;line-height:1.85;color:var(--muted);padding-left:13px;position:relative;margin-bottom:6px;}
+.lead-points li::before{content:'·';position:absolute;left:0;color:var(--pink);font-size:1.2rem;line-height:1.5;}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--bg);}
+.achieve-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;}
+.achieve-col h3{font-family:var(--font-disp);font-size:.97rem;font-weight:700;color:var(--text);margin-bottom:20px;padding-bottom:9px;border-bottom:1px solid var(--border);}
+.timeline{position:relative;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1.5px;background:linear-gradient(180deg,var(--pink),var(--pink-soft),transparent);}
+.timeline-item{padding-left:32px;padding-bottom:26px;position:relative;}
+.timeline-dot{position:absolute;left:-5px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--white);border:2.5px solid var(--pink);transition:background .2s;}
+.timeline-item:hover .timeline-dot{background:var(--pink);}
+.timeline-date{font-size:.57rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:3px;}
+.timeline-title{font-family:var(--font-disp);font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.timeline-desc{font-size:.69rem;line-height:1.85;color:var(--muted);}
+.cert-list{display:flex;flex-direction:column;gap:11px;}
+.cert-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:16px 18px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;}
+.cert-card:hover{transform:translateX(4px);border-color:var(--pink3);}
+.cert-icon{width:34px;height:34px;min-width:34px;background:var(--pink-pale);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.cert-name{font-size:.73rem;font-weight:500;color:var(--text);margin-bottom:2px;}
+.cert-issuer{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);}
+.cert-badge{margin-left:auto;padding:3px 7px;background:var(--pink-pale);border:1px solid var(--pink-soft);border-radius:2px;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);white-space:nowrap;}
+
+/* LEARNING JOURNEY */
+#learning{background:var(--white);}
+.learning-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.learning-text p{font-size:.77rem;line-height:2;color:var(--muted);margin-bottom:13px;}
+.learning-text p strong{color:var(--text2);}
+.learning-items{display:flex;flex-direction:column;gap:12px;margin-top:6px;}
+.learning-item{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;transition:border-color .2s,transform .2s;}
+.learning-item:hover{border-color:var(--pink3);transform:translateX(4px);}
+.learning-item-icon{width:32px;height:32px;min-width:32px;background:var(--pink-pale);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.learning-item-title{font-size:.75rem;font-weight:500;color:var(--text);margin-bottom:3px;}
+.learning-item-sub{font-size:.63rem;color:var(--muted);}
+.learning-quote{padding:30px;background:var(--pink-pale);border:1px solid var(--pink-soft);border-radius:4px;position:relative;}
+.learning-quote::before{content:'"';font-family:var(--font-disp);font-size:5rem;font-weight:900;color:var(--pink);opacity:.15;position:absolute;top:-10px;left:16px;line-height:1;}
+.learning-quote p{font-size:.8rem;line-height:2;color:var(--text2);font-style:italic;}
+
+/* BLOG */
+#blog{background:var(--bg2);}
+.blog-featured{background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:320px 1fr;transition:box-shadow .3s;}
+.blog-featured:hover{box-shadow:var(--shadow-lg);}
+.blog-featured-img{background:linear-gradient(135deg,var(--pink-pale),var(--pink-soft));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:38px;min-height:260px;position:relative;border-right:1px solid var(--border);}
+.blog-featured-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pink),var(--pink3));}
+.big-emoji{font-size:3.3rem;}
+.blog-img-caption{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);text-align:center;}
+.blog-featured-body{padding:42px 38px;}
+.blog-featured-tag{display:inline-block;padding:4px 11px;background:var(--pink-pale);border:1px solid var(--pink-soft);font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);border-radius:2px;margin-bottom:16px;}
+.blog-featured-title{font-family:var(--font-disp);font-size:1.4rem;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:16px;letter-spacing:-.02em;}
+.blog-featured-title em{font-style:italic;color:var(--pink);font-weight:300;}
+.blog-featured-body p{font-size:.74rem;line-height:2;color:var(--muted);margin-bottom:11px;}
+.blog-featured-body p strong{color:var(--text2);}
+.blog-read{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-top:5px;}
+.blog-read:hover{color:var(--pink2);}
+
+/* RESUME */
+#resume{background:var(--bg);}
+.resume-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.resume-text h3{font-family:var(--font-disp);font-size:1.35rem;font-weight:900;color:var(--text);margin-bottom:13px;letter-spacing:-.02em;line-height:1.2;}
+.resume-text h3 em{font-style:italic;color:var(--pink);font-weight:300;}
+.resume-text p{font-size:.75rem;line-height:2;color:var(--muted);margin-bottom:26px;}
+.resume-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:34px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;}
+.resume-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pink),var(--pink3));}
+.resume-card-icon{font-size:2.8rem;margin-bottom:14px;}
+.resume-card h4{font-family:var(--font-disp);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:7px;}
+.resume-card p{font-size:.7rem;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.resume-highlights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;}
+.resume-highlight{padding:9px 10px;background:var(--pink-pale);border:1px solid var(--pink-soft);border-radius:3px;font-size:.63rem;color:var(--pink);text-align:center;}
+
+/* CONTACT */
+#contact{background:var(--bg2);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.contact-info h3{font-family:var(--font-disp);font-size:1.5rem;font-weight:900;color:var(--text);margin-bottom:11px;line-height:1.2;letter-spacing:-.02em;}
+.contact-info h3 em{font-style:italic;color:var(--pink);font-weight:300;}
+.contact-info p{font-size:.74rem;line-height:2;color:var(--muted);margin-bottom:26px;}
+.contact-links{display:flex;flex-direction:column;gap:9px;}
+.contact-link{display:flex;align-items:center;gap:12px;font-size:.7rem;color:var(--muted);text-decoration:none;padding:10px 14px;background:var(--white);border:1px solid var(--border);border-radius:3px;transition:border-color .2s,box-shadow .2s,color .2s;}
+.contact-link:hover{border-color:var(--pink3);box-shadow:var(--shadow);color:var(--text);}
+.contact-link-icon{width:30px;height:30px;min-width:30px;background:var(--pink-pale);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--pink);transition:background .2s;}
+.contact-link:hover .contact-link-icon{background:var(--pink);color:#fff;}
+.contact-form{display:flex;flex-direction:column;gap:12px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-label{font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.form-input,.form-textarea{background:var(--white);border:1.5px solid var(--border);color:var(--text);font-family:var(--font-mono);font-size:.75rem;padding:10px 13px;border-radius:3px;outline:none;transition:border-color .2s,box-shadow .2s;resize:none;}
+.form-input:focus,.form-textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(232,25,90,.08);}
+.form-textarea{min-height:108px;}
+.form-status{font-size:.69rem;padding:9px 13px;border-radius:3px;display:none;margin-top:3px;}
+.form-status.success{display:block;background:#edfbf0;border:1px solid #a3e6b3;color:#1a6633;}
+.form-status.error{display:block;background:var(--pink-pale);border:1px solid var(--pink-soft);color:var(--pink);}
+
+/* FOOTER */
+footer{padding:36px 6%;background:var(--text);display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:1;}
+.footer-logo{font-family:var(--font-disp);font-weight:900;font-size:1.05rem;color:#fff;letter-spacing:-.02em;margin-bottom:3px;}
+.footer-logo span{color:var(--pink3);}
+.footer-copy{font-size:.6rem;letter-spacing:.08em;color:rgba(255,255,255,.38);text-align:center;}
+.footer-copy span{color:var(--pink3);}
+.footer-tagline{font-size:.65rem;color:rgba(255,255,255,.55);font-style:italic;margin-bottom:4px;}
+.footer-links{display:flex;gap:18px;margin-top:4px;}
+.footer-links a{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--pink3);}
+
+/* ANIMATIONS - content visible by default, animate only when JS+scroll confirmed */
+.reveal{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease;}
+.js-loaded .reveal{opacity:0;transform:translateY(18px);}
+.js-loaded .reveal.visible{opacity:1;transform:none;}
+/* skill bars always show their fill — animation is a bonus */
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--pink3));border-radius:2px;transition:width 1.4s cubic-bezier(.16,1,.3,1);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .about-grid,.contact-inner,.achieve-grid,.blog-featured,.learning-inner,.resume-inner{grid-template-columns:1fr;}
+  .exp-card{grid-template-columns:1fr;gap:16px;}
+}
+@media(max-width:640px){
+  nav .nav-links{display:none;}
+  section{padding:66px 5%;}
+  .hero-btns{flex-direction:column;}
+}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--pink3);border-radius:2px;}
+::selection{background:var(--pink-soft);}
+</style>
+</head>
+<body>
+
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Khahini<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#learning">Learning</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- 1. HERO -->
+<section id="hero">
+  <div class="hero-eyebrow reveal"><span class="hero-eyebrow-dot"></span>Open to Opportunities · Chennai, India</div>
+  <p class="hero-welcome reveal reveal-delay-1">Welcome to my project portfolio.</p>
+  <h1 class="hero-name reveal reveal-delay-1">Khahini <em>B I</em></h1>
+  <p class="hero-title-line reveal reveal-delay-2">Data Analyst &nbsp;<span>|</span>&nbsp; AI Engineer Enthusiast</p>
+  <div class="hero-intro reveal reveal-delay-2">
+    <p>I am <strong>Khahini B I, a Mechanical Engineering student</strong> and aspiring Data Analyst and AI-driven problem solver. My work sits at the intersection of engineering, data analytics, and intelligent systems — where I leverage data to uncover insights, optimize decisions, and build impactful solutions.</p>
+    <p>This portfolio represents my journey of turning curiosity into capability. Each project here reflects a structured approach to problem-solving — from data exploration and analytics to system design and practical engineering applications. My focus is on building solutions that are not only technically sound but also meaningful in real-world contexts such as energy analytics, renewable systems, and intelligent automation.</p>
+    <p>Through my projects, I aim to demonstrate:</p>
+    <ul>
+      <li>Strong analytical thinking and data interpretation</li>
+      <li>The ability to transform raw data into actionable insights</li>
+      <li>A commitment to continuous learning in data science, AI, and emerging technologies</li>
+    </ul>
+    <p>From data dashboards and analytics systems to AI-assisted engineering solutions, this portfolio showcases the projects that define my growth as a future data professional and technology innovator. If you are interested in data-driven decision making, analytics systems, or collaborative innovation, feel free to explore my work.</p>
+  </div>
+  <div class="hero-btns reveal reveal-delay-3">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="https://drive.google.com/drive/folders/1ky8F60VlwGlRKLNrKn7y5vevX9lKsFQ4?usp=sharing" target="_blank" class="btn-outline">Download Resume</a>
+    <a href="#contact" class="btn-outline">Contact Me</a>
+  </div>
+  <div class="hero-socials reveal reveal-delay-4">
+    <a href="https://linkedin.com/in/khahiniboopathi6" target="_blank">↗ LinkedIn</a>
+    <a href="https://github.com/khaxx123" target="_blank">↗ GitHub</a>
+    <a href="/cdn-cgi/l/email-protection#177c7f767f7e797e397871713925262157707a767e7b3974787a">↗ Email</a>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-num">01 / About</div>
+    <h2 class="section-title">Who I <em>Am</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Khahini Boopathi</strong>, a Mechanical Engineering undergraduate at Sri Sairam Engineering College, Anna University — <strong>Department Topper</strong> with a CGPA of 9.00/10.</p>
+      <p>I bridge the gap between engineering problem-solving and modern data science. My work spans <strong>renewable energy analytics, drone-based AI systems, data-driven insights,</strong> and autonomous engineering systems that integrate directly with my Mechanical Engineering background.</p>
+      <p>I've built end-to-end analytics systems at <strong>Ernst & Young</strong> and conducted research at <strong>NIT-Tiruchirappalli</strong>. I love working where engineering meets data — passionate about autonomous systems and how intelligent design intersects with real-world mechanical constraints.</p>
+      <div class="about-interests">
+        <span class="tag">Data Analytics</span><span class="tag">AI Engineering</span><span class="tag">ML Applications</span>
+        <span class="tag">Energy Analytics</span><span class="tag">Autonomous Systems</span><span class="tag">Mechanical Design</span>
+      </div>
+    </div>
+    <div class="about-stats reveal reveal-delay-2">
+      <div class="stat-card"><div class="stat-num">9.00</div><div class="stat-label">CGPA · Dept. Topper</div></div>
+      <div class="stat-card"><div class="stat-num">2+</div><div class="stat-label">Industry Internships</div></div>
+      <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">GitHub Projects</div></div>
+      <div class="stat-card"><div class="stat-num">25</div><div class="stat-label">Team Members Led</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SKILLS & TECHNOLOGIES -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-num">02 / Skills & Technologies</div>
+    <h2 class="section-title">My <em>Stack</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-name">// Programming</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Python</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="95"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">SQL</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">C / C++ (Learning)</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div></div>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-name">// Data Analysis</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Pandas</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="92"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">NumPy</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Excel</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group-name">// Data Visualization</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Power BI</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Matplotlib</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-name">// Engineering Tools</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">CAD / AutoCAD</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">SolidWorks</span><span class="skill-pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="55"></div></div></div>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-name">// Other Tools</div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Git / GitHub</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Jupyter / VS Code</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span class="skill-name">Technical Writing</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURED PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-num">03 / Featured Projects</div>
+    <h2 class="section-title">What I've <em>Built</em></h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-top"></div>
+      <div class="project-header"><div class="project-icon">🦅</div><a href="https://github.com/khaxx123/HAWK3YE" target="_blank" class="project-link">GitHub</a></div>
+      <div class="project-body">
+        <div class="project-name">Hawk3ye</div>
+        <p class="project-desc">AI-driven drone-based wind farm surveying system. Multi-sensor aerial data fusion integrating drone imagery, LiDAR, and terrain data for automated site feasibility scoring. Reduces manual surveying effort by ~70% — aligned with UN SDG 7 (Clean Energy).</p>
+        <div class="project-tags"><span class="stack-tag">Python</span><span class="stack-tag">Computer Vision</span><span class="stack-tag">Geospatial</span><span class="stack-tag">Sensor Fusion</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-top"></div>
+      <div class="project-header"><div class="project-icon">📱</div><a href="https://github.com/khaxx123/Indian-Kids-Screentime-Analysis" target="_blank" class="project-link">GitHub</a></div>
+      <div class="project-body">
+        <div class="project-name">Indian Kids Screentime Analysis</div>
+        <p class="project-desc">Data analytics project examining screen time patterns and behavioral trends among Indian children. End-to-end pipelines for data cleaning, statistical analysis, and interactive visualizations to surface policy-relevant insights from real-world datasets.</p>
+        <div class="project-tags"><span class="stack-tag">Python</span><span class="stack-tag">Pandas</span><span class="stack-tag">Visualization</span><span class="stack-tag">EDA</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-top"></div>
+      <div class="project-header"><div class="project-icon">🏛️</div><a href="https://github.com/khaxx123/ctrl-TN" target="_blank" class="project-link">GitHub</a></div>
+      <div class="project-body">
+        <div class="project-name">ctrl-TN</div>
+        <p class="project-desc">Data-driven analytics project focused on Tamil Nadu regional insights. Combines statistical modeling, preprocessing, and visualization to derive actionable insights from large open regional datasets — bridging public data with practical decision-making.</p>
+        <div class="project-tags"><span class="stack-tag">Python</span><span class="stack-tag">NumPy</span><span class="stack-tag">Data Analysis</span><span class="stack-tag">Visualization</span></div>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-3">
+      <div class="project-top"></div>
+      <div class="project-header"><div class="project-icon">🏁</div><a href="#blog" class="project-link">Story</a></div>
+      <div class="project-body">
+        <div class="project-name">aBAJA SAEINDIA 2025</div>
+        <p class="project-desc">Captained the first-ever all-women autonomous vehicle engineering team (25 members). Led autonomous systems architecture. Currently extending into Autonomous Emergency Braking System (AEBS) research — integrating directly with Mechanical Engineering coursework. AIR-5 in Business Presentation (2025 season).</p>
+        <div class="project-tags"><span class="stack-tag">Autonomous Systems</span><span class="stack-tag">AEBS</span><span class="stack-tag">Signal Processing</span><span class="stack-tag">Mech. Engineering</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <div class="section-num">04 / Experience</div>
+    <h2 class="section-title">Where I've <em>Worked</em></h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-company">Ernst & Young</div>
+        <div class="exp-period">Jun – Aug 2025</div>
+        <div class="exp-location">Delhi, India</div>
+      </div>
+      <div>
+        <div class="exp-role">EY Internship – Solar Analytics Project</div>
+        <p style="font-size:.73rem;color:var(--muted);line-height:1.8;margin-bottom:10px;">Worked on analyzing solar energy deployment opportunities across various land types in India.</p>
+        <div class="exp-focus-label">Responsibilities</div>
+        <ul class="exp-points">
+          <li>Data analysis for solar feasibility studies across Assam, Odisha, and Goa.</li>
+          <li>Site suitability identification using multi-variable analytical pipelines — solar irradiance, land topology, grid proximity, and regulatory constraints.</li>
+          <li>Data-driven insights for project planning through DPR analytics on 50+ land parcels.</li>
+          <li>Produced structured feasibility reports adopted in client-facing EY deliverables.</li>
+        </ul>
+        <div class="exp-stack"><span class="stack-tag">Python</span><span class="stack-tag">Power BI</span><span class="stack-tag">Excel</span><span class="stack-tag">Data Modeling</span></div>
+      </div>
+    </div>
+    <div class="exp-card reveal reveal-delay-1">
+      <div class="exp-meta">
+        <div class="exp-company">NIT Tiruchirappalli</div>
+        <div class="exp-period">Jun 2024</div>
+        <div class="exp-location">Remote</div>
+      </div>
+      <div>
+        <div class="exp-role">Research Internship – NIT Trichy</div>
+        <p style="font-size:.73rem;color:var(--muted);line-height:1.8;margin-bottom:10px;">Worked on an NLP-based disaster classification system using Twitter data.</p>
+        <div class="exp-focus-label">Focus Areas</div>
+        <ul class="exp-points">
+          <li>Natural Language Processing — text classification and feature extraction.</li>
+          <li>Machine Learning — model training, evaluation, and structured experimentation.</li>
+          <li>Data preprocessing — collection, cleaning, and transformation across the full data lifecycle.</li>
+        </ul>
+        <div class="exp-stack"><span class="stack-tag">Python</span><span class="stack-tag">NLP</span><span class="stack-tag">Pandas</span><span class="stack-tag">Data Processing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. LEADERSHIP & ACHIEVEMENTS -->
+<section id="leadership">
+  <div class="section-header reveal">
+    <div class="section-num">05 / Leadership & Achievements</div>
+    <h2 class="section-title">How I <em>Lead</em></h2>
+  </div>
+  <div class="leadership-grid">
+    <div class="lead-card reveal">
+      <div class="lead-org">aBAJA SAEINDIA · National Competition</div>
+      <div class="lead-role">Captain — aBAJA SAE Team (25-member team)</div>
+      <div class="lead-period">2024 – Present</div>
+      <ul class="lead-points">
+        <li>Captained the first-ever all-women autonomous vehicle engineering team (25 members) at a national SAEINDIA competition.</li>
+        <li>Led autonomous systems architecture — perception, sensing, and system-level integration bridging software and mechanical design.</li>
+        <li>Currently pursuing Autonomous Emergency Braking System (AEBS) research — deeply aligned with Mechanical Engineering coursework and personal interest in intelligent safety systems.</li>
+        <li>Team achieved AIR-5 in Business Presentation (2025 season).</li>
+        <li>Authored 60+ pages of technical documentation including BOM, design validation reports, and cost analyses.</li>
+      </ul>
+    </div>
+    <div class="lead-card reveal reveal-delay-1">
+      <div class="lead-org">Sri Sairam Engineering College · Anna University</div>
+      <div class="lead-role">Department Topper – Mechanical Engineering</div>
+      <div class="lead-period">2023 – Present</div>
+      <ul class="lead-points">
+        <li>Ranked first in the Mechanical Engineering department — CGPA 9.00/10.</li>
+        <li>Consistently demonstrated academic excellence alongside active industry and research participation.</li>
+      </ul>
+    </div>
+    <div class="lead-card reveal reveal-delay-2">
+      <div class="lead-org">IEEE · International Honor Society</div>
+      <div class="lead-role">Active Member & Organizer · IEEE HKN</div>
+      <div class="lead-period">Jul 2025 – Present</div>
+      <ul class="lead-points">
+        <li>Selected as <strong>one among 19 students</strong> at Sri Sairam Engineering College for IEEE Eta Kappa Nu (HKN), Nu Eta Chapter — a prestigious international engineering honor society.</li>
+        <li>Organized technical webinars and knowledge-sharing sessions for 200+ engineering students.</li>
+        <li>Volunteered across multiple college and chapter-level events and projects.</li>
+        <li>Connected with a wide community of like-minded engineers and innovators across disciplines and institutions.</li>
+        <li>Active in mentoring, professional development, and community engagement initiatives.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION / CERTIFICATIONS -->
+<section id="achievements">
+  <div class="section-header reveal">
+    <div class="section-num">06 / Recognition</div>
+    <h2 class="section-title">Milestones & <em>Certifications</em></h2>
+  </div>
+  <div class="achieve-grid">
+    <div class="achieve-col reveal">
+      <h3>🏆 Achievements</h3>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2026</div><div class="timeline-title">UIDAI Data Hackathon — National Participant</div><div class="timeline-desc">Competed in a national-level government data challenge, delivering analytics on identity datasets with interactive visualizations and a reproducible methodology report.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2024 – Present</div><div class="timeline-title">aBAJA SAEINDIA Captain · AIR-5 Business Presentation</div><div class="timeline-desc">Led the first-ever all-women autonomous vehicle engineering team. Achieved All India Rank 5 in Business Presentation (2025 season). Currently pursuing AEBS research.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2023 – Present</div><div class="timeline-title">Department Topper · CGPA 9.00/10</div><div class="timeline-desc">Ranked first in the Mechanical Engineering department at Sri Sairam Engineering College, Anna University.</div></div>
+      </div>
+    </div>
+    <div class="achieve-col reveal reveal-delay-2">
+      <h3>📜 Certifications</h3>
+      <div class="cert-list">
+        <div class="cert-card"><div class="cert-icon">🐍</div><div><div class="cert-name">OpenEDG Python Professional Certificate</div><div class="cert-issuer">OpenEDG Python Institute · Jul 2024</div></div></div>
+        <div class="cert-card"><div class="cert-icon">📊</div><div><div class="cert-name">Google Data Analytics Professional Certificate</div><div class="cert-issuer">Google / Coursera · Mar 2025</div></div></div>
+        <div class="cert-card"><div class="cert-icon">📈</div><div><div class="cert-name">Microsoft Power BI Data Analyst (PL-300)</div><div class="cert-issuer">Microsoft</div></div><div class="cert-badge">In Progress</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. LEARNING JOURNEY -->
+<section id="learning">
+  <div class="section-header reveal">
+    <div class="section-num">07 / Learning Journey</div>
+    <h2 class="section-title">Always <em>Growing</em></h2>
+  </div>
+  <div class="learning-inner">
+    <div>
+      <div class="learning-text reveal">
+        <p>I actively document my learning journey in data analytics and technology. I believe <strong>consistent learning and building projects</strong> is the key to mastering data science.</p>
+        <p>Recent learning initiatives include:</p>
+      </div>
+      <div class="learning-items">
+        <div class="learning-item reveal reveal-delay-1">
+          <div class="learning-item-icon">🗃️</div>
+          <div><div class="learning-item-title">SQL Mastery Challenge</div><div class="learning-item-sub">Deepening query skills, joins, window functions, and database design</div></div>
+        </div>
+        <div class="learning-item reveal reveal-delay-2">
+          <div class="learning-item-icon">⚡</div>
+          <div><div class="learning-item-title">DSA in C++ (Learning)</div><div class="learning-item-sub">Building foundational problem-solving skills through data structures and algorithms</div></div>
+        </div>
+        <div class="learning-item reveal reveal-delay-3">
+          <div class="learning-item-icon">📊</div>
+          <div><div class="learning-item-title">Data Analytics Projects</div><div class="learning-item-sub">Applying analytics skills to real-world datasets through GitHub projects</div></div>
+        </div>
+        <div class="learning-item reveal reveal-delay-4">
+          <div class="learning-item-icon">🤖</div>
+          <div><div class="learning-item-title">AI and Machine Learning Exploration</div><div class="learning-item-sub">Exploring ML fundamentals, model building, and AI system design concepts</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="learning-quote reveal reveal-delay-2">
+      <p>Consistent learning and building projects is the key to mastering data science. Every dataset is a story waiting to be told — I'm here to tell it.</p>
+      <br>
+      <p style="font-size:.68rem;color:var(--pink);font-style:normal;letter-spacing:.1em;text-transform:uppercase;">— Khahini B I</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-header reveal">
+    <div class="section-num">08 / Blog</div>
+    <h2 class="section-title">Thinking Out <em>Loud</em></h2>
+  </div>
+  <div class="blog-featured reveal">
+    <div class="blog-featured-img">
+      <div class="big-emoji">🏁</div>
+      <div class="blog-img-caption">Engineering · Leadership · Passion</div>
+    </div>
+    <div class="blog-featured-body">
+      <span class="blog-featured-tag">My Story</span>
+      <div class="blog-featured-title">From Zero to <em>Captain</em> — My aBAJA Journey</div>
+      <p>I didn't walk into college knowing I'd captain a 25-member autonomous vehicle team. I walked in as a Mechanical Engineering student who was curious, stubborn, and obsessed with how things work. aBAJA SAEINDIA found me at exactly the right moment.</p>
+      <p>We were the <strong>first-ever all-women team</strong> to compete at this level. That fact alone came with its own weight — the unspoken pressure to not just participate, but to prove something. Every late night in the workshop, every technical document, every disagreement over subsystem design felt like it carried more meaning than it normally would.</p>
+      <p>Leading 25 women across mechanical, electronics, and software subsystems taught me that <strong>leadership isn't about having all the answers</strong> — it's about creating space for others to find them. I struggled with that early on. I wanted to control every outcome. I learned to trust processes and people instead.</p>
+      <p>The autonomous systems work is where I truly fell in love with the intersection of engineering and intelligence. Today, I'm extending that into <strong>Autonomous Emergency Braking System (AEBS)</strong> research — where mechanical design and intelligent sensing meet.</p>
+      <p>We achieved <strong>AIR-5 in Business Presentation</strong> in the 2025 season. But the rank was never the point. The point was building something real, together, under real pressure — and walking away knowing we absolutely belonged there.</p>
+      <a href="#" class="blog-read">Read Full Story →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9. RESUME -->
+<section id="resume">
+  <div class="section-header reveal">
+    <div class="section-num">09 / Resume</div>
+    <h2 class="section-title">Download My <em>Resume</em></h2>
+  </div>
+  <div class="resume-inner">
+    <div class="resume-text reveal">
+      <h3>Everything in <em>one place.</em></h3>
+      <p>Download my complete resume to learn more about my academic background, skills, projects, and experience. It covers my journey from Mechanical Engineering to data analytics and AI-driven problem solving.</p>
+      <a href="https://drive.google.com/drive/folders/1ky8F60VlwGlRKLNrKn7y5vevX9lKsFQ4?usp=sharing" target="_blank" class="btn-primary">⬇ Download Resume (PDF)</a>
+    </div>
+    <div class="resume-card reveal reveal-delay-2">
+      <div class="resume-card-icon">📄</div>
+      <h4>Khahini B I — Resume</h4>
+      <p>Mechanical Engineering · Data Analytics · AI Engineering</p>
+      <div class="resume-highlights">
+        <div class="resume-highlight">CGPA 9.00 / 10</div>
+        <div class="resume-highlight">Dept. Topper</div>
+        <div class="resume-highlight">EY Internship</div>
+        <div class="resume-highlight">NIT-T Research</div>
+        <div class="resume-highlight">aBAJA Captain</div>
+        <div class="resume-highlight">IEEE HKN</div>
+      </div>
+      <a href="https://drive.google.com/drive/folders/1ky8F60VlwGlRKLNrKn7y5vevX9lKsFQ4?usp=sharing" target="_blank" class="btn-primary" style="width:100%;text-align:center;display:block;">⬇ Download Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-num">10 / Contact</div>
+    <h2 class="section-title">Let's <em>Connect</em></h2>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <h3>Let's build something<br><em>meaningful with data.</em></h3>
+      <p>I am always open to collaborations, internships, and opportunities in data analytics, artificial intelligence, and engineering analytics.</p>
+      <div class="contact-links">
+        <a href="/cdn-cgi/l/email-protection#157e7d747d7c7b7c3b7a73733b272423557278747c793b767a78" class="contact-link"><div class="contact-link-icon">✉</div><span class="__cf_email__" data-cfemail="046f6c656c6d6a6d2a6b62622a363532446369656d682a676b69">[email&#160;protected]</span></a>
+        <a href="https://linkedin.com/in/khahiniboopathi6" target="_blank" class="contact-link"><div class="contact-link-icon">in</div>linkedin.com/in/khahiniboopathi6</a>
+        <a href="https://github.com/khaxx123" target="_blank" class="contact-link"><div class="contact-link-icon">⌥</div>github.com/khaxx123</a>
+        <a href="tel:+917305949213" class="contact-link"><div class="contact-link-icon">☎</div>+91 73059 49213</a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="contact-form">
+        <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="senderName" type="text" placeholder="Your name"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="senderEmail" type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" id="senderMessage" placeholder="Tell me what you're building..."></textarea></div>
+        <button class="btn-primary" style="width:100%;text-align:center;padding:13px;border:none;" onclick="sendMail()">Send Message</button>
+        <div class="form-status" id="formStatus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Khahini<span>.</span></div>
+  <div class="footer-tagline">Data Analyst · AI Engineer Enthusiast · Mechanical Engineer</div>
+  <div class="footer-copy">© 2026 <span>Khahini B I</span></div>
+  <div class="footer-copy">Built with curiosity, data, and continuous learning.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/khaxx123" target="_blank">GitHub</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// CURSOR - hidden until first mouse move
+const dot = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+let mx=window.innerWidth/2, my=window.innerHeight/2, rx=mx, ry=my;
+let cursorVisible = false;
+
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+  if(!cursorVisible){
+    cursorVisible=true;
+    dot.style.opacity='1';
+    rx=mx; ry=my;
+  }
+});
+(function animRing(){
+  rx+=(mx-rx)*0.14; ry+=(my-ry)*0.14;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.project-card,.exp-card,.lead-card,.skill-group,.stat-card,.cert-card,.learning-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+});
+
+// SKILL BARS - set widths immediately from data-pct, then animate via CSS transition
+function fireSkillBars(){
+  document.querySelectorAll('.skill-fill').forEach(b=>{
+    b.style.width = '0%';
+  });
+  // small delay so browser registers the 0% before animating to target
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      document.querySelectorAll('.skill-fill').forEach(b=>{
+        b.style.width = (b.dataset.pct || '0') + '%';
+      });
+    });
+  });
+}
+
+// SCROLL REVEAL
+document.body.classList.add('js-loaded');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:0.06, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// hero load
+setTimeout(()=>{
+  document.querySelectorAll('#hero .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),i*130));
+},80);
+
+// fire skill bars after a short delay so page has settled
+setTimeout(fireSkillBars, 400);
+
+// CONTACT FORM
+function sendMail(){
+  const name=document.getElementById('senderName').value.trim();
+  const email=document.getElementById('senderEmail').value.trim();
+  const message=document.getElementById('senderMessage').value.trim();
+  const status=document.getElementById('formStatus');
+  if(!name||!email||!message){status.className='form-status error';status.textContent='Please fill in all fields before sending.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.className='form-status error';status.textContent='Please enter a valid email address.';return;}
+  const subject=encodeURIComponent('Portfolio Contact from '+name);
+  const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\nMessage:\n'+message);
+  window.location.href='mailto:khahini.off.216@gmail.com?subject='+subject+'&body='+body;
+  status.className='form-status success';status.textContent='✓ Opening your mail client…';
+  setTimeout(()=>{status.textContent='';status.className='form-status';},4000);
+}
+</script>
+</body>
+</html>
